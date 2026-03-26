@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoTweets</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">🌍</div>
+        <div>
+          <h1 class="title">GeoTweets</h1>
+          <p class="subtitle" id="statusText">Filter tweets by region</p>
+        </div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="enableToggle" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </header>
+
+    <div id="apiStatus" class="api-status"></div>
+
+    <div class="section">
+      <div class="mode-selector">
+        <button class="mode-btn active" data-mode="block">
+          <span class="mode-icon">🚫</span>
+          <span>Block Selected</span>
+        </button>
+        <button class="mode-btn" data-mode="allow">
+          <span class="mode-icon">✅</span>
+          <span>Allow Only Selected</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="section compact">
+      <label class="checkbox-row">
+        <input type="checkbox" id="hideUnknown">
+        <span class="cb"></span>
+        <span>Hide accounts with no detected region</span>
+      </label>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="regions">Regions</button>
+      <button class="tab" data-tab="search">Search All</button>
+    </div>
+
+    <div class="tab-content active" id="tabRegions">
+      <div class="bulk-actions">
+        <button class="bulk-btn" id="selectAll">Select All</button>
+        <button class="bulk-btn" id="deselectAll">Deselect All</button>
+        <span class="selected-count" id="selectedCount">0 selected</span>
+      </div>
+      <div class="region-scroll" id="regionScroll"></div>
+    </div>
+
+    <div class="tab-content" id="tabSearch">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Type a country name..." autocomplete="off">
+      </div>
+      <div class="bulk-actions">
+        <button class="bulk-btn" id="selectAllSearch">Select All Results</button>
+        <button class="bulk-btn" id="deselectAllSearch">Deselect All Results</button>
+      </div>
+      <div class="region-scroll" id="searchResults">
+        <div class="empty-state">Type to search countries</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn danger" id="clearCacheBtn">Clear Cache</button>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
